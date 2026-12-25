@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Lilies — A New Year Wish</title>
+  <style>
+    :root {
+      --night: #080b1c;
+      --pink: #ff9bd5;
+      --lilac: #c7a5ff;
+      --mint: #a7ffe2;
+      --cream: #fff0d2;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #fff8ff;
+      background:
+        radial-gradient(ellipse at 50% 85%, #22204a 0%, transparent 55%),
+        linear-gradient(180deg, #070a19, #10132b 62%, #17152e);
+      font-family: "Courier New", monospace;
+    }
+
+    .screen {
+      min-height: 100svh;
+      width: 100%;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    #sky {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      image-rendering: pixelated;
+    }
+
+    .intro {
+      width: min(92vw, 760px);
+      text-align: center;
+      padding: 2rem 1rem 2.5rem;
+      position: relative;
+      z-index: 1;
+      animation: appear 1.2s ease both;
+    }
+
+    .eyebrow {
+      color: var(--mint);
+      font-size: .72rem;
+      letter-spacing: .24em;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px #7dffdc;
+      margin-bottom: .8rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 7vw, 4.6rem);
+      line-height: 1.05;
+      margin: 0;
+      color: #fff1fa;
+      text-shadow: 0 0 8px #ff9bd5, 0 0 26px #d75bba88;
+      letter-spacing: .03em;
+    }
+
+    .subtitle {
+      color: #d9d2f5;
+      font-size: clamp(.8rem, 2.5vw, 1rem);
+      line-height: 1.8;
+      margin: 1rem auto 0;
+      max-width: 520px;
+    }
+
+    .hint {
+      color: #b9b2d9;
+      font-size: .7rem;
+      letter-spacing: .1em;
+      margin-top: 1.2rem;
+    }
+
+    button {
+      margin-top: 1.8rem;
+      border: 1px solid #ffb5df;
+      background: #241c3dce;
+      color: #fff4fb;
+      padding: .9rem 1.25rem;
+      font: inherit;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      cursor: pointer;
+      box-shadow: 0 0 14px #f77fc955, inset 0 0 12px #f77fc922;
+      transition: transform .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-3px);
+      background: #3a2855;
+      box-shadow: 0 0 24px #f77fc988, inset 0 0 16px #f77fc944;
+    }
+
+    button:focus-visible { outline: 2px solid var(--mint); outline-offset: 4px; }
+
+    .poem-screen {
+      display: none;
+      padding: 2rem 1rem;
+    }
+
+    .poem-card {
+      width: min(92vw, 680px);
+      padding: clamp(1.5rem, 5vw, 3rem);
+      border: 1px solid #d7a9ff77;
+      background: linear-gradient(145deg, #17172eeF, #211a39eF);
+      box-shadow: 0 0 35px #bd80ff25, inset 0 0 25px #ff9bd511;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .poem-card h2 {
+      color: var(--pink);
+      font-size: clamp(1.5rem, 5vw, 2.3rem);
+      text-shadow: 0 0 14px #ff8bd588;
+      margin: .5rem 0 1.5rem;
+    }
+
+    .poem-text {
+      white-space: pre-line;
+      color: #f0e8ff;
+      font-size: .95rem;
+      line-height: 2;
+      min-height: 180px;
+    }
+
+    .signature {
+      color: var(--mint);
+      font-size: .8rem;
+      margin-top: 2rem;
+    }
+
+    .back-button { margin-top: 1.6rem; }
+
+    .pixel-heart {
+      color: var(--pink);
+      text-shadow: 0 0 12px var(--pink);
+      font-size: 1.1rem;
+      letter-spacing: .4em;
+    }
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="screen" id="welcome">
+      <canvas id="sky" aria-hidden="true"></canvas>
+
+      <div class="intro">
+        <div class="eyebrow">✦ a little new year surprise ✦</div>
+        <h1>For My Lilies</h1>
+        <p class="subtitle">
+          A little garden beneath the night sky.<br />
+          And a wish, waiting just for you.
+        </p>
+        <div class="hint">✧ LET THE NIGHT BLOOM ✧</div>
+        <button id="openLetter" type="button">OPEN YOUR LITTLE LETTER →</button>
+      </div>
+    </section>
+
+    <section class="screen poem-screen" id="letter">
+      <div class="poem-card">
+        <div class="pixel-heart">✦ ✿ ✦</div>
+        <div class="eyebrow">chapter I · a new year wish</div>
+        <h2>To My Lilies</h2>
+
+        <div class="poem-text" id="poemText">
+Your poem will bloom here.
+
+Replace this text in the HTML with the poem
+when it is ready.
+
+No rush. Some words deserve their own time.
+        </div>
+
+        <div class="signature">— with warmth, always</div>
+        <button class="back-button" id="backToGarden" type="button">← BACK TO THE GARDEN</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ---------- PAGE NAVIGATION ----------
+    const welcome = document.getElementById("welcome");
+    const letter = document.getElementById("letter");
+
+    document.getElementById("openLetter").addEventListener("click", () => {
+      welcome.style.display = "none";
+      letter.style.display = "grid";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    document.getElementById("backToGarden").addEventListener("click", () => {
+      letter.style.display = "none";
+      welcome.style.display = "grid";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // ---------- PIXEL NIGHT SKY ----------
+    const canvas = document.getElementById("sky");
+    const ctx = canvas.getContext("2d");
+    const W = 320;
+    const H = 240;
+    canvas.width = W;
+    canvas.height = H;
+    ctx.imageSmoothingEnabled = false;
+
+    let stars = [];
+    let fireworks = [];
+    let sparkles = [];
+    let frame = 0;
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.style.width = window.innerWidth + "px";
+      canvas.style.height = window.innerHeight + "px";
+      // Keep the drawing resolution deliberately low for an 8-bit look.
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.imageSmoothingEnabled = false;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    function rand(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    for (let i = 0; i < 65; i++) {
+      stars.push({
+        x: rand(0, W), y: rand(0, H * .76),
+        size: Math.random() > .82 ? 2 : 1,
+        phase: rand(0, Math.PI * 2),
+        speed: rand(.025, .07)
+      });
+    }
+
+    function launchFirework() {
+      const x = rand(35, W - 35);
+      const y = rand(25, 115);
+      const colors = ["#ff8ed1", "#a9fff0", "#d2a5ff", "#ffe7a6"];
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      const count = 22 + Math.floor(Math.random() * 14);
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const speed = rand(.45, 1.5);
+        fireworks.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: rand(35, 58),
+          maxLife: 58,
+          color,
+          size: Math.random() > .7 ? 2 : 1
+        });
+      }
+    }
+
+    function drawPixelFlower(cx, cy, scale, sway, color, glow) {
+      // Each pair is a tiny pixel in a simple lily silhouette.
+      const petals = [
+        [-1, -7], [0, -8], [1, -7],
+        [-3, -6], [-2, -6], [2, -6], [3, -6],
+        [-4, -5], [-3, -5], [3, -5], [4, -5],
+        [-5, -4], [-4, -4], [4, -4], [5, -4],
+        [-5, -3], [-4, -3], [4, -3], [5, -3],
+        [-4, -2], [-3, -2], [3, -2], [4, -2],
+        [-3, -1], [-2, -1], [2, -1], [3, -1],
+        [-2, 0], [-1, 0], [0, 0], [1, 0], [2, 0]
+      ];
+
+      ctx.save();
+      ctx.translate(cx + sway, cy);
+      ctx.scale(scale, scale);
+      ctx.shadowColor = glow;
+      ctx.shadowBlur = 13;
+      ctx.fillStyle = color;
+      for (const [x, y] of petals) {
+        ctx.fillRect(x * 3, y * 3, 3, 3);
+      }
+
+      // Lily centre and pollen pixels
+      ctx.shadowBlur = 5;
+      ctx.fillStyle = "#ffe6a6";
+      ctx.fillRect(-2, -3, 3, 3);
+      ctx.fillRect(3, -6, 3, 3);
+      ctx.fillRect(-5, -6, 3, 3);
+
+      // Stem and leaves
+      ctx.shadowBlur = 7;
+      ctx.shadowColor = "#8dffd2";
+      ctx.fillStyle = "#77dcb0";
+      ctx.fillRect(-1, 3, 3, 22);
+      ctx.fillRect(-10, 12, 9, 3);
+      ctx.fillRect(-13, 9, 6, 3);
+      ctx.fillRect(1, 17, 10, 3);
+      ctx.fillRect(7, 14, 5, 3);
+      ctx.restore();
+    }
+
+    function draw() {
+      frame++;
+      ctx.clearRect(0, 0, W, H);
+
+      // Night gradient
+      const sky = ctx.createLinearGradient(0, 0, 0, H);
+      sky.addColorStop(0, "#090d25");
+      sky.addColorStop(.65, "#171638");
+      sky.addColorStop(1, "#282044");
+      ctx.fillStyle = sky;
+      ctx.fillRect(0, 0, W, H);
+
+      // Twinkling stars
+      for (const s of stars) {
+        const alpha = .35 + (Math.sin(frame * s.speed + s.phase) + 1) * .3;
+        ctx.globalAlpha = alpha;
+        ctx.fillStyle = "#e8e2ff";
+        ctx.fillRect(Math.round(s.x), Math.round(s.y), s.size, s.size);
+      }
+      ctx.globalAlpha = 1;
+
+      // Distant pixel hills
+      ctx.fillStyle = "#171b38";
+      ctx.fillRect(0, 190, W, 50);
+      ctx.fillStyle = "#202044";
+      for (let x = 0; x < W; x += 16) {
+        ctx.fillRect(x, 184 + Math.sin(x * .08) * 5, 16, 60);
+      }
+
+      // Fireworks stay behind the flowers
+      if (frame % 115 === 10 || frame % 163 === 35) launchFirework();
+      fireworks = fireworks.filter(p => p.life > 0);
+      for (const p of fireworks) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += .008;
+        p.life--;
+        ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+        ctx.fillStyle = p.color;
+        ctx.shadowColor = p.color;
+        ctx.shadowBlur = 7;
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+
+      // Neon fireflies around the lilies
+      for (let i = 0; i < 8; i++) {
+        const angle = frame * .018 + i * Math.PI / 4;
+        const x = 160 + Math.cos(angle) * (42 + (i % 3) * 10);
+        const y = 176 + Math.sin(angle * 1.3) * 20;
+        const pulse = .45 + (Math.sin(frame * .08 + i) + 1) * .25;
+        ctx.globalAlpha = pulse;
+        ctx.fillStyle = i % 2 ? "#a7ffe2" : "#ff9bd5";
+        ctx.shadowColor = ctx.fillStyle;
+        ctx.shadowBlur = 10;
+        ctx.fillRect(Math.round(x), Math.round(y), 2, 2);
+      }
+      ctx.globalAlpha = 1;
+      ctx.shadowBlur = 0;
+
+      // Three pixel lilies, gently swaying
+      const sway = Math.sin(frame * .025) * 1.5;
+      drawPixelFlower(112, 164, 1.15, -sway, "#ffb5df", "#ff79c8");
+      drawPixelFlower(160, 146, 1.55, sway * .7, "#ffe7f4", "#ff9bd5");
+      drawPixelFlower(208, 164, 1.15, sway, "#c9b2ff", "#b89aff");
+
+      // Foreground grass pixels
+      ctx.fillStyle = "#72cfa8";
+      for (let x = 25; x < W; x += 13) {
+        const h = 4 + Math.round((Math.sin(frame * .04 + x) + 1) * 3);
+        ctx.fillRect(x, 218 - h, 2, h);
+      }
+
+      requestAnimationFrame(draw);
+    }
+
+    // Respect reduced-motion preferences by keeping the animation gentle.
+    draw();
+  </script>
+</body>
+</html>
